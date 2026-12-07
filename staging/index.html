@@ -7,7 +7,7 @@
 <meta name="description" content="Consulta CNPJ grátis e sem cadastro: veja situação cadastral, razão social, nome fantasia, CNAE, endereço, Simples Nacional, MEI e quadro de sócios (QSA) com dados abertos da Receita Federal.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://hussain9797.github.io/ficha-cnpj/">
-<meta name="theme-color" content="#0f4c3a">
+<meta name="theme-color" content="#0d4257">
 <link rel="icon" href="/ficha-cnpj/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -40,9 +40,9 @@
 /* VOICE: friendly neighbourhood registry office; plain Portuguese, confident, no hype.
    IDEA: a retro rubber-stamped "ficha" from a Brazilian cartório, printed on cream card stock.
    PICTURE: a tilted sample ficha with an ATIVA stamp beside the search; the real result is the same card.
-   COLOUR and TYPE: cream dotted paper, bandeira green #0f4c3a, stamp red #d1432b, ouro #f0b429; Bitter 900 + Work Sans.
+   COLOUR and TYPE: cream dotted paper, bandeira green #0d4257, stamp red #e2573a, ouro #f5b72a; Bitter 900 + Work Sans.
    LAYOUT: utility bar, header, hero with search, scalloped green bands alternating with cream, sticky mobile action bar. */
-:root{--cream:#f7f0dc;--cream2:#efe4c4;--paper:#fffdf6;--green:#0f4c3a;--green2:#0b3a2c;--red:#d1432b;--gold:#f0b429;--ink:#17261f;--mute:#56645c;--line:#d9cda8}
+:root{--cream:#f6f1e4;--cream2:#ebe1c9;--paper:#fffdf8;--green:#0d4257;--green2:#082f40;--red:#e2573a;--gold:#f5b72a;--ink:#13212a;--mute:#55616a;--line:#d8ceb2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 "Work Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -54,7 +54,7 @@ h2{font-size:clamp(30px,4.4vw,50px);font-weight:900}
 h3{font-size:21px;font-weight:800}
 .hl{color:var(--red)}.dark .hl{color:var(--gold)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
-.dots{background-image:radial-gradient(#e2d6b3 1.3px,transparent 1.5px);background-size:22px 22px}
+.dots{background-image:radial-gradient(#e0d6bc 1.3px,transparent 1.5px);background-size:22px 22px}
 .eyebrow{display:flex;align-items:center;gap:10px;font:800 14px/1.3 Bitter,serif;color:var(--green);margin:0 0 14px}
 .eyebrow::before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
 .dark .eyebrow{color:var(--gold)}
@@ -66,12 +66,12 @@ section{position:relative}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font:800 17px/1 Bitter,serif;text-decoration:none;border:2.5px solid var(--green);cursor:pointer;transition:transform .12s,box-shadow .12s}
 .btn-red{background:var(--red);color:#fff;border-color:var(--green2);box-shadow:5px 6px 0 var(--green2)}
-.btn-ghost{background:var(--paper);color:var(--green);box-shadow:5px 6px 0 #c7b98f}
+.btn-ghost{background:var(--paper);color:var(--green);box-shadow:5px 6px 0 #c6bb9c}
 .btn-gold{background:var(--gold);color:var(--green2);border-color:var(--green2);box-shadow:5px 6px 0 var(--green2)}
 .btn:hover{transform:translate(-1px,-1px)}.btn:active{transform:translate(4px,5px);box-shadow:1px 1px 0 var(--green2)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* utility + header */
-.util{background:var(--green);color:#cfe3d8;font-size:14px}
+.util{background:var(--green);color:#cde0e8;font-size:14px}
 .util .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:8px}
 .util b{color:#fff;font-weight:600}
 header.top{background:var(--paper);border-bottom:2px solid var(--cream2);position:sticky;top:0;z-index:30}
@@ -89,7 +89,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .searchbox label{display:block;font:800 15px/1 Bitter,serif;color:var(--green);margin:2px 0 10px}
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
 .q input{width:100%;min-height:60px;padding:0 18px;border:2px solid var(--line);border-radius:12px;background:#fff;font:700 clamp(19px,2.2vw,23px)/1 "Work Sans",sans-serif;letter-spacing:.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.q input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px #f0b42955}
+.q input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px #f5b72a55}
 .q .btn{min-height:60px}
 .hint{margin:10px 2px 0;font-size:15px;color:var(--mute);min-height:1.5em}
 .hint.bad{color:var(--red);font-weight:600}.hint.ok{color:var(--green);font-weight:600}
@@ -108,17 +108,17 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .sample dt{font-size:12px;color:var(--mute)}.sample dd{margin:0;font-weight:600;font-size:15px}
 .sample .nm{grid-column:1/-1;font:900 21px/1.15 Bitter,serif;color:var(--green)}
 .sample .rule{grid-column:1/-1;border-top:2px dashed var(--line)}
-.stampbig{position:absolute;right:-6px;top:-4px;transform:rotate(-12deg);border:4px solid var(--green);color:var(--green);background:#f7f0dccc;border-radius:12px;padding:6px 16px;font:900 26px/1 Bitter,serif;text-align:center}
+.stampbig{position:absolute;right:-6px;top:-4px;transform:rotate(-12deg);border:4px solid var(--green);color:var(--green);background:#f6f1e4cc;border-radius:12px;padding:6px 16px;font:900 26px/1 Bitter,serif;text-align:center}
 .stampbig small{display:block;font:700 11px/1.4 "Work Sans",sans-serif;letter-spacing:.06em}
 .ticket{position:absolute;left:-10px;bottom:-4px;transform:rotate(-4deg);background:var(--paper);border:2.5px solid var(--green);border-radius:12px;box-shadow:5px 6px 0 var(--gold);padding:10px 18px;text-align:center}
 .ticket b{display:block;font:900 22px/1.1 Bitter,serif;color:var(--red)}.ticket span{font-size:12px;font-weight:600;color:var(--mute)}
 .exnote{font-size:13px;color:var(--mute);text-align:center;margin:56px 0 0}
 /* scallops */
 .scal{height:26px;background-image:radial-gradient(circle at 50% 0,var(--from,var(--cream)) 23px,transparent 24px);background-size:52px 26px;background-repeat:repeat-x}
-.dark{background:var(--green);color:#e4efe8}.dark h2,.dark h3{color:#fff7e6}.dark .lead{color:#bcd3c6}
+.dark{background:var(--green);color:#e3eef3}.dark h2,.dark h3{color:#fff8ea}.dark .lead{color:#b5cdd8}
 .dark.dots{background-image:radial-gradient(#ffffff14 1.3px,transparent 1.5px)}
 /* marquee */
-.marq{background:var(--green);color:#fff7e6;overflow:hidden;border-block:3px solid var(--green2)}
+.marq{background:var(--green);color:#fff8ea;overflow:hidden;border-block:3px solid var(--green2)}
 .marq .track{display:flex;width:max-content;animation:mq 38s linear infinite}
 .marq span{display:flex;align-items:center;gap:18px;padding:14px 18px;font:800 17px Bitter,serif;white-space:nowrap}
 .marq span::after{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
@@ -127,7 +127,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 #resultado{padding:clamp(40px,6vw,72px) 0;scroll-margin-top:80px}
 .ficha{background:var(--paper);border:2.5px solid var(--green);border-radius:20px;box-shadow:9px 10px 0 var(--green);overflow:hidden}
 .fhead{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;background:var(--green);color:#fff;padding:22px clamp(18px,3vw,34px)}
-.fhead .cn{font-size:15px;color:#cfe3d8;font-variant-numeric:tabular-nums}
+.fhead .cn{font-size:15px;color:#cde0e8;font-variant-numeric:tabular-nums}
 .fhead h2{color:#fff;font-size:clamp(24px,3.2vw,36px);margin:4px 0 2px}
 .fhead .fant{margin:0;color:var(--gold);font-weight:600}
 .stamp{background:var(--paper);border:3.5px solid currentColor;border-radius:10px;padding:6px 16px;font:900 20px/1.15 Bitter,serif;text-align:center;transform:rotate(-4deg);white-space:nowrap}
@@ -154,7 +154,7 @@ th{font:800 14px Bitter,serif;color:var(--green)}
 @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 /* cards */
 .cards{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:40px}
-.card{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c7b98f;padding:26px}
+.card{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c6bb9c;padding:26px}
 .card p{margin:0 0 14px;color:var(--mute);font-size:16px}
 .ic{width:56px;height:56px;border:2.5px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--green);margin-bottom:18px;background:var(--cream)}
 .more{font:800 15px Bitter,serif;color:var(--red);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
@@ -167,7 +167,7 @@ th{font:800 14px Bitter,serif;color:var(--green)}
 .cta-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:44px}
 /* status tickets */
 .tix{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:40px}
-.tk{background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:22px;box-shadow:6px 7px 0 #c7b98f}
+.tk{background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:22px;box-shadow:6px 7px 0 #c6bb9c}
 .tk .stamp{display:inline-block;font-size:18px;margin-bottom:14px}
 .tk p{margin:0;font-size:16px;color:var(--mute)}
 /* checklist */
@@ -175,23 +175,23 @@ th{font:800 14px Bitter,serif;color:var(--green)}
 .chk{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .chk li{display:flex;gap:14px;background:#ffffff10;border:2px solid #ffffff26;border-radius:14px;padding:16px 18px}
 .chk li svg{color:var(--gold);flex:none;margin-top:3px}
-.chk b{color:#fff7e6}
+.chk b{color:#fff8ea}
 .alert{background:var(--paper);color:var(--ink);border:2.5px solid var(--green2);border-radius:18px;box-shadow:7px 8px 0 var(--gold);padding:26px}
 .alert h3{color:var(--red)!important}
 .alert ul{margin:0;padding-left:1.1em}.alert li{margin:8px 0}
 /* table section */
-.tbl{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c7b98f;overflow:hidden;margin-top:34px}
-.tbl table{font-size:16px}.tbl th,.tbl td{padding:14px 18px}.tbl thead{background:var(--green)}.tbl thead th{color:#fff7e6}
+.tbl{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c6bb9c;overflow:hidden;margin-top:34px}
+.tbl table{font-size:16px}.tbl th,.tbl td{padding:14px 18px}.tbl thead{background:var(--green)}.tbl thead th{color:#fff8ea}
 .tbl td:first-child{font-weight:600;color:var(--green);white-space:nowrap}
 /* links */
 .links{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}
-.links a{display:block;text-decoration:none;background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:20px;box-shadow:5px 6px 0 #c7b98f;transition:transform .12s}
+.links a{display:block;text-decoration:none;background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:20px;box-shadow:5px 6px 0 #c6bb9c;transition:transform .12s}
 .links a:hover{transform:translate(-2px,-2px)}
 .links b{display:block;font:800 18px/1.25 Bitter,serif;color:var(--green);margin-bottom:6px}
 .links span{color:var(--mute);font-size:15px}
 /* faq */
 .faq{max-width:860px;margin:34px auto 0}
-.faq details{background:var(--paper);border:2.5px solid var(--green);border-radius:14px;margin-bottom:14px;box-shadow:4px 5px 0 #c7b98f}
+.faq details{background:var(--paper);border:2.5px solid var(--green);border-radius:14px;margin-bottom:14px;box-shadow:4px 5px 0 #c6bb9c}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font:800 18px/1.3 Bitter,serif;color:var(--green);min-height:56px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:900 26px/1 Bitter,serif;color:var(--red);flex:none}
@@ -200,10 +200,10 @@ th{font:800 14px Bitter,serif;color:var(--green)}
 /* final cta + footer */
 .final{background:var(--red);color:#fff;text-align:center}
 .final h2{color:#fff}.final .lead{color:#ffe3dc}
-footer{background:var(--green2);color:#bcd3c6;font-size:15px;padding:56px 0 40px}
+footer{background:var(--green2);color:#b5cdd8;font-size:15px;padding:56px 0 40px}
 footer .cols{display:grid;gap:30px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
-footer h3{color:#fff7e6;font-size:18px}
-footer a{color:#e4efe8;text-decoration:none;display:block;padding:5px 0}footer a:hover{color:var(--gold)}
+footer h3{color:#fff8ea;font-size:18px}
+footer a{color:#e3eef3;text-decoration:none;display:block;padding:5px 0}footer a:hover{color:var(--gold)}
 footer .legal{border-top:1px solid #ffffff22;margin-top:34px;padding-top:20px;font-size:14px}
 /* mobile bar + toast */
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:1fr 1fr;border-top:3px solid var(--green2)}
@@ -243,7 +243,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/ficha-cnpj/" aria-label="Ficha CNPJ — início">
-    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="30" height="34" rx="6" fill="#0f4c3a"/><rect x="7" y="9" width="22" height="3.5" rx="1.5" fill="#f0b429"/><rect x="7" y="16" width="16" height="3" rx="1.5" fill="#fffdf6"/><rect x="7" y="22" width="12" height="3" rx="1.5" fill="#fffdf6"/><circle cx="29" cy="28" r="8" fill="#fffdf6" stroke="#d1432b" stroke-width="3.5"/><path d="M35 34l5 5" stroke="#d1432b" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="30" height="34" rx="6" fill="#0d4257"/><rect x="7" y="9" width="22" height="3.5" rx="1.5" fill="#f5b72a"/><rect x="7" y="16" width="16" height="3" rx="1.5" fill="#fffdf8"/><rect x="7" y="22" width="12" height="3" rx="1.5" fill="#fffdf8"/><circle cx="29" cy="28" r="8" fill="#fffdf8" stroke="#e2573a" stroke-width="3.5"/><path d="M35 34l5 5" stroke="#e2573a" stroke-width="4" stroke-linecap="round"/></svg>
     <span>Ficha CNPJ<small>Consulta CNPJ grátis</small></span>
   </a>
   <nav class="menu" id="menu" aria-label="Principal">
