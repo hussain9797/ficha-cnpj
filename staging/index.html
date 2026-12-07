@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta CNPJ Grátis — Situação Cadastral, Sócios e CNAE | Ficha CNPJ</title>
+<meta name="description" content="Consulta CNPJ grátis e sem cadastro: veja situação cadastral, razão social, nome fantasia, CNAE, endereço, Simples Nacional, MEI e quadro de sócios (QSA) com dados abertos da Receita Federal.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://hussain9797.github.io/ficha-cnpj/">
+<meta name="theme-color" content="#0f4c3a">
+<link rel="icon" href="/ficha-cnpj/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ficha CNPJ">
+<meta property="og:title" content="Consulta CNPJ Grátis — Ficha CNPJ">
+<meta property="og:description" content="Situação cadastral, sócios, CNAE, endereço, Simples e MEI de qualquer empresa. Grátis e sem cadastro.">
+<meta property="og:url" content="https://hussain9797.github.io/ficha-cnpj/">
+<meta property="og:image" content="https://hussain9797.github.io/ficha-cnpj/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://brasilapi.com.br" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://hussain9797.github.io/ficha-cnpj/#site","url":"https://hussain9797.github.io/ficha-cnpj/","name":"Ficha CNPJ","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"https://hussain9797.github.io/ficha-cnpj/?cnpj={cnpj}","query-input":"required name=cnpj"}},
+{"@type":"WebApplication","name":"Consulta CNPJ Grátis — Ficha CNPJ","url":"https://hussain9797.github.io/ficha-cnpj/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Consulta gratuita de dados públicos de CNPJ: situação cadastral, sócios, CNAE, endereço, Simples Nacional e MEI."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"A consulta CNPJ é gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sim. Os dados cadastrais de CNPJ são públicos e a consulta no Ficha CNPJ é grátis, ilimitada e não exige cadastro."}},
+{"@type":"Question","name":"De onde vêm os dados da consulta?","acceptedAnswer":{"@type":"Answer","text":"Da base de dados abertos do CNPJ publicada pela Receita Federal, servida pela BrasilAPI e pela CNPJá. A base oficial é atualizada periodicamente, então alterações muito recentes podem levar alguns dias para aparecer."}},
+{"@type":"Question","name":"Este site é da Receita Federal?","acceptedAnswer":{"@type":"Answer","text":"Não. O Ficha CNPJ é um serviço independente. Para o Comprovante de Inscrição oficial, use o site da Receita Federal."}},
+{"@type":"Question","name":"Como saber se um CNPJ está ativo?","acceptedAnswer":{"@type":"Answer","text":"Digite o número na consulta e veja o selo de situação cadastral. Só a situação Ativa indica que a empresa está regular no cadastro e pode operar normalmente."}},
+{"@type":"Question","name":"O que é o CNPJ alfanumérico?","acceptedAnswer":{"@type":"Answer","text":"Desde julho de 2026 a Receita Federal emite CNPJs com letras nas 12 primeiras posições. Os dois dígitos verificadores continuam numéricos e os CNPJs antigos não mudam."}},
+{"@type":"Question","name":"Por que o CPF dos sócios aparece com asteriscos?","acceptedAnswer":{"@type":"Answer","text":"A Receita Federal publica o CPF dos sócios mascarado para proteger dados pessoais, conforme a LGPD."}},
+{"@type":"Question","name":"Posso consultar CNPJ de MEI?","acceptedAnswer":{"@type":"Answer","text":"Sim. Todo MEI tem CNPJ, e a ficha mostra se a empresa é optante pelo SIMEI e desde quando."}}
+]}]}
+</script>
+<style>
+/* VOICE: friendly neighbourhood registry office; plain Portuguese, confident, no hype.
+   IDEA: a retro rubber-stamped "ficha" from a Brazilian cartório, printed on cream card stock.
+   PICTURE: a tilted sample ficha with an ATIVA stamp beside the search; the real result is the same card.
+   COLOUR and TYPE: cream dotted paper, bandeira green #0f4c3a, stamp red #d1432b, ouro #f0b429; Bitter 900 + Work Sans.
+   LAYOUT: utility bar, header, hero with search, scalloped green bands alternating with cream, sticky mobile action bar. */
+:root{--cream:#f7f0dc;--cream2:#efe4c4;--paper:#fffdf6;--green:#0f4c3a;--green2:#0b3a2c;--red:#d1432b;--gold:#f0b429;--ink:#17261f;--mute:#56645c;--line:#d9cda8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 "Work Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:var(--green)}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.08;margin:0 0 .45em;text-wrap:balance;color:var(--green)}
+h1{font-size:clamp(40px,6.4vw,72px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:900}
+h3{font-size:21px;font-weight:800}
+.hl{color:var(--red)}.dark .hl{color:var(--gold)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.dots{background-image:radial-gradient(#e2d6b3 1.3px,transparent 1.5px);background-size:22px 22px}
+.eyebrow{display:flex;align-items:center;gap:10px;font:800 14px/1.3 Bitter,serif;color:var(--green);margin:0 0 14px}
+.eyebrow::before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
+.dark .eyebrow{color:var(--gold)}
+.center{text-align:center}.center .eyebrow{justify-content:center}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+.center .lead{margin-inline:auto}
+section{position:relative}
+.pad{padding:clamp(56px,8vw,104px) 0}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font:800 17px/1 Bitter,serif;text-decoration:none;border:2.5px solid var(--green);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn-red{background:var(--red);color:#fff;border-color:var(--green2);box-shadow:5px 6px 0 var(--green2)}
+.btn-ghost{background:var(--paper);color:var(--green);box-shadow:5px 6px 0 #c7b98f}
+.btn-gold{background:var(--gold);color:var(--green2);border-color:var(--green2);box-shadow:5px 6px 0 var(--green2)}
+.btn:hover{transform:translate(-1px,-1px)}.btn:active{transform:translate(4px,5px);box-shadow:1px 1px 0 var(--green2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* utility + header */
+.util{background:var(--green);color:#cfe3d8;font-size:14px}
+.util .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:8px}
+.util b{color:#fff;font-weight:600}
+header.top{background:var(--paper);border-bottom:2px solid var(--cream2);position:sticky;top:0;z-index:30}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 23px/1 Bitter,serif;color:var(--green)}
+.brand small{display:block;font:600 12px/1.2 "Work Sans",sans-serif;color:var(--mute)}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{font:800 15px/1 Bitter,serif;color:var(--ink);text-decoration:none;padding:12px 12px;border-radius:8px}
+.menu a:hover{background:var(--cream)}
+.burger{display:none;width:48px;height:48px;border-radius:10px;border:2.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+/* hero */
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(70px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(30px,5vw,70px);align-items:center}
+.searchbox{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;padding:18px;box-shadow:7px 8px 0 var(--green);margin-top:26px;max-width:640px}
+.searchbox label{display:block;font:800 15px/1 Bitter,serif;color:var(--green);margin:2px 0 10px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.q input{width:100%;min-height:60px;padding:0 18px;border:2px solid var(--line);border-radius:12px;background:#fff;font:700 clamp(19px,2.2vw,23px)/1 "Work Sans",sans-serif;letter-spacing:.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.q input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px #f0b42955}
+.q .btn{min-height:60px}
+.hint{margin:10px 2px 0;font-size:15px;color:var(--mute);min-height:1.5em}
+.hint.bad{color:var(--red);font-weight:600}.hint.ok{color:var(--green);font-weight:600}
+.recent{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:38px;padding:0 14px;font:600 14px "Work Sans",sans-serif;color:var(--green);cursor:pointer}
+.chip:hover{border-color:var(--green)}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:22px 0 0;font-weight:600;color:var(--green)}
+.ticks li{display:flex;gap:8px;align-items:center}
+.ticks svg{color:var(--gold);flex:none}
+/* sample ficha picture */
+.pic{position:relative;padding:22px 8px 64px}
+.sample{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:9px 10px 0 var(--green);padding:22px 22px 18px;transform:rotate(1.6deg)}
+.sample .hd{display:flex;justify-content:flex-start;gap:10px;align-items:center;background:var(--green);color:#fff;margin:-22px -22px 16px;padding:12px 22px;border-radius:15px 15px 0 0;font:800 15px Bitter,serif}
+.sample .hd span{background:var(--gold);color:var(--green2);border-radius:6px;padding:3px 8px;font-size:12px}
+.sample dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.sample dt{font-size:12px;color:var(--mute)}.sample dd{margin:0;font-weight:600;font-size:15px}
+.sample .nm{grid-column:1/-1;font:900 21px/1.15 Bitter,serif;color:var(--green)}
+.sample .rule{grid-column:1/-1;border-top:2px dashed var(--line)}
+.stampbig{position:absolute;right:-6px;top:-4px;transform:rotate(-12deg);border:4px solid var(--green);color:var(--green);background:#f7f0dccc;border-radius:12px;padding:6px 16px;font:900 26px/1 Bitter,serif;text-align:center}
+.stampbig small{display:block;font:700 11px/1.4 "Work Sans",sans-serif;letter-spacing:.06em}
+.ticket{position:absolute;left:-10px;bottom:-4px;transform:rotate(-4deg);background:var(--paper);border:2.5px solid var(--green);border-radius:12px;box-shadow:5px 6px 0 var(--gold);padding:10px 18px;text-align:center}
+.ticket b{display:block;font:900 22px/1.1 Bitter,serif;color:var(--red)}.ticket span{font-size:12px;font-weight:600;color:var(--mute)}
+.exnote{font-size:13px;color:var(--mute);text-align:center;margin:56px 0 0}
+/* scallops */
+.scal{height:26px;background-image:radial-gradient(circle at 50% 0,var(--from,var(--cream)) 23px,transparent 24px);background-size:52px 26px;background-repeat:repeat-x}
+.dark{background:var(--green);color:#e4efe8}.dark h2,.dark h3{color:#fff7e6}.dark .lead{color:#bcd3c6}
+.dark.dots{background-image:radial-gradient(#ffffff14 1.3px,transparent 1.5px)}
+/* marquee */
+.marq{background:var(--green);color:#fff7e6;overflow:hidden;border-block:3px solid var(--green2)}
+.marq .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{display:flex;align-items:center;gap:18px;padding:14px 18px;font:800 17px Bitter,serif;white-space:nowrap}
+.marq span::after{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* result */
+#resultado{padding:clamp(40px,6vw,72px) 0;scroll-margin-top:80px}
+.ficha{background:var(--paper);border:2.5px solid var(--green);border-radius:20px;box-shadow:9px 10px 0 var(--green);overflow:hidden}
+.fhead{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;background:var(--green);color:#fff;padding:22px clamp(18px,3vw,34px)}
+.fhead .cn{font-size:15px;color:#cfe3d8;font-variant-numeric:tabular-nums}
+.fhead h2{color:#fff;font-size:clamp(24px,3.2vw,36px);margin:4px 0 2px}
+.fhead .fant{margin:0;color:var(--gold);font-weight:600}
+.stamp{background:var(--paper);border:3.5px solid currentColor;border-radius:10px;padding:6px 16px;font:900 20px/1.15 Bitter,serif;text-align:center;transform:rotate(-4deg);white-space:nowrap}
+.stamp small{display:block;font:600 12px "Work Sans",sans-serif}
+.st-ok{color:#1d7a46}.st-bad{color:var(--red)}.st-warn{color:#b26a00}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border-bottom:2px solid var(--cream2)}
+.f{padding:15px clamp(18px,3vw,34px);border-bottom:1px dashed var(--line)}
+.f dt{font-size:13px;color:var(--mute)}.f dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.fsec{padding:22px clamp(18px,3vw,34px);border-bottom:2px solid var(--cream2)}
+.fsec h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.fsec h3::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.fsec ul{margin:0;padding-left:1.1em}.fsec li{margin:5px 0}
+.code{font-variant-numeric:tabular-nums;color:var(--red);font-weight:600;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px dashed var(--line);vertical-align:top}
+th{font:800 14px Bitter,serif;color:var(--green)}
+.factions{display:flex;flex-wrap:wrap;gap:14px;padding:20px clamp(18px,3vw,34px);background:var(--cream)}
+.factions .btn{min-height:46px;font-size:15px;padding:0 18px}
+.fnote{font-size:14px;color:var(--mute);margin:0;padding:12px clamp(18px,3vw,34px) 16px;background:var(--cream)}
+.state{padding:44px clamp(18px,3vw,34px);text-align:center}
+.state h3{color:var(--red)}
+.bar{height:6px;background:var(--cream2);border-radius:6px;overflow:hidden;max-width:300px;margin:16px auto 0}
+.bar i{display:block;height:100%;width:40%;background:var(--green);border-radius:6px;animation:sl 1s infinite ease-in-out}
+@keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+/* cards */
+.cards{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:40px}
+.card{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c7b98f;padding:26px}
+.card p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.ic{width:56px;height:56px;border:2.5px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--green);margin-bottom:18px;background:var(--cream)}
+.more{font:800 15px Bitter,serif;color:var(--red);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.more:hover{text-decoration:underline}
+.steps{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:40px;counter-reset:s}
+.step{background:var(--paper);color:var(--ink);border-radius:16px;border:2.5px solid var(--green2);box-shadow:6px 7px 0 var(--gold);padding:24px}
+.step .n{display:inline-block;background:var(--red);color:#fff;font:900 14px/1 Bitter,serif;border-radius:8px;padding:7px 10px;margin-bottom:14px}
+.step h3{color:var(--green)!important;font-size:19px}
+.step p{margin:0;color:var(--mute);font-size:16px;border-top:2px dashed var(--line);padding-top:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:44px}
+/* status tickets */
+.tix{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:40px}
+.tk{background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:22px;box-shadow:6px 7px 0 #c7b98f}
+.tk .stamp{display:inline-block;font-size:18px;margin-bottom:14px}
+.tk p{margin:0;font-size:16px;color:var(--mute)}
+/* checklist */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.chk li{display:flex;gap:14px;background:#ffffff10;border:2px solid #ffffff26;border-radius:14px;padding:16px 18px}
+.chk li svg{color:var(--gold);flex:none;margin-top:3px}
+.chk b{color:#fff7e6}
+.alert{background:var(--paper);color:var(--ink);border:2.5px solid var(--green2);border-radius:18px;box-shadow:7px 8px 0 var(--gold);padding:26px}
+.alert h3{color:var(--red)!important}
+.alert ul{margin:0;padding-left:1.1em}.alert li{margin:8px 0}
+/* table section */
+.tbl{background:var(--paper);border:2.5px solid var(--green);border-radius:18px;box-shadow:6px 7px 0 #c7b98f;overflow:hidden;margin-top:34px}
+.tbl table{font-size:16px}.tbl th,.tbl td{padding:14px 18px}.tbl thead{background:var(--green)}.tbl thead th{color:#fff7e6}
+.tbl td:first-child{font-weight:600;color:var(--green);white-space:nowrap}
+/* links */
+.links{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}
+.links a{display:block;text-decoration:none;background:var(--paper);border:2.5px solid var(--green);border-radius:16px;padding:20px;box-shadow:5px 6px 0 #c7b98f;transition:transform .12s}
+.links a:hover{transform:translate(-2px,-2px)}
+.links b{display:block;font:800 18px/1.25 Bitter,serif;color:var(--green);margin-bottom:6px}
+.links span{color:var(--mute);font-size:15px}
+/* faq */
+.faq{max-width:860px;margin:34px auto 0}
+.faq details{background:var(--paper);border:2.5px solid var(--green);border-radius:14px;margin-bottom:14px;box-shadow:4px 5px 0 #c7b98f}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font:800 18px/1.3 Bitter,serif;color:var(--green);min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:900 26px/1 Bitter,serif;color:var(--red);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--mute)}
+/* final cta + footer */
+.final{background:var(--red);color:#fff;text-align:center}
+.final h2{color:#fff}.final .lead{color:#ffe3dc}
+footer{background:var(--green2);color:#bcd3c6;font-size:15px;padding:56px 0 40px}
+footer .cols{display:grid;gap:30px;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
+footer h3{color:#fff7e6;font-size:18px}
+footer a{color:#e4efe8;text-decoration:none;display:block;padding:5px 0}footer a:hover{color:var(--gold)}
+footer .legal{border-top:1px solid #ffffff22;margin-top:34px;padding-top:20px;font-size:14px}
+/* mobile bar + toast */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:1fr 1fr;border-top:3px solid var(--green2)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;font:800 16px Bitter,serif;text-decoration:none;color:#fff;background:var(--red)}
+.mbar a+a{background:var(--green)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--green2);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.pic{max-width:520px;margin:0 auto;width:100%}.two{grid-template-columns:1fr}}
+@media (max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:stretch;padding:10px 18px 18px;border-bottom:3px solid var(--green)}
+.menu.open{display:flex}.menu a{padding:14px 10px;font-size:17px;border-bottom:1px dashed var(--line)}.burger{display:flex}.hdr-cta{display:none}
+.mbar{display:grid}footer{padding-bottom:110px}footer .cols{grid-template-columns:1fr}}
+@media (max-width:600px){.q{grid-template-columns:1fr}.util{font-size:13px}.util .wrap{justify-content:center}.util .u1{display:none}
+.sample{padding:18px 16px 14px}.sample .hd{margin:-18px -16px 14px}.sample dd{font-size:14px}.ticket{display:none}.pic{padding-bottom:20px}.stampbig{font-size:20px;right:4px;top:auto;bottom:4px}
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.f{padding:12px 16px}.f dd{font-size:15px}.tbl .stack td:first-child::before{display:none}.tbl .stack td:first-child{font-size:18px}.searchbox{padding:14px;box-shadow:5px 6px 0 var(--green)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px dashed var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}
+.tbl .stack tr{padding:12px 16px}.tbl .stack td{padding-inline-start:0}.tbl .stack td::before{float:none;display:block;width:auto;margin:0;font-size:13px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq .track{animation:none}.bar i{animation:none;width:100%}.btn,.links a{transition:none}}
+@media print{.util,header.top,.hero,.marq,.scal,main>section:not(#resultado),.final,footer,.mbar,.factions,.toast{display:none!important}body{background:#fff}.ficha{box-shadow:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 4.8a3.3 3.3 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="util"><div class="wrap"><span class="u1">Dados abertos da <b>Receita Federal</b> · consulta pública</span><span class="u2"><b>100% grátis</b> · sem cadastro · sem limite</span></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/ficha-cnpj/" aria-label="Ficha CNPJ — início">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="4" width="30" height="34" rx="6" fill="#0f4c3a"/><rect x="7" y="9" width="22" height="3.5" rx="1.5" fill="#f0b429"/><rect x="7" y="16" width="16" height="3" rx="1.5" fill="#fffdf6"/><rect x="7" y="22" width="12" height="3" rx="1.5" fill="#fffdf6"/><circle cx="29" cy="28" r="8" fill="#fffdf6" stroke="#d1432b" stroke-width="3.5"/><path d="M35 34l5 5" stroke="#d1432b" stroke-width="4" stroke-linecap="round"/></svg>
+    <span>Ficha CNPJ<small>Consulta CNPJ grátis</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#consulta">Consultar</a><a href="#o-que-mostra">O que mostra</a><a href="#situacao-cadastral">Situação cadastral</a><a href="#antes-de-negociar">Antes de negociar</a><a href="#perguntas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-red hdr-cta" href="#consulta" data-focus>Consultar CNPJ</a>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero dots" id="consulta"><div class="wrap">
+  <div>
+    <p class="eyebrow">Consulta pública · dados oficiais abertos</p>
+    <h1>Consulta CNPJ <span class="hl">Grátis</span></h1>
+    <p class="lead">Digite o CNPJ e veja na hora a situação cadastral, razão social, atividades (CNAE), endereço, Simples Nacional, MEI e o quadro de sócios de qualquer empresa brasileira.</p>
+    <div class="searchbox">
+      <form class="q" id="q" autocomplete="off" role="search">
+        <label for="cnpj" style="grid-column:1/-1;margin:0">Número do CNPJ</label>
+        <input id="cnpj" name="cnpj" inputmode="text" placeholder="00.000.000/0000-00" maxlength="18" spellcheck="false" autocapitalize="characters" aria-describedby="hint">
+        <button class="btn btn-red" type="submit"><svg width="20" height="20"><use href="#i-search"/></svg>Consultar</button>
+      </form>
+      <p class="hint" id="hint" aria-live="polite">Aceita CNPJ numérico e o novo CNPJ alfanumérico.</p>
+      <div class="recent" id="recent"></div>
+    </div>
+    <ul class="ticks">
+      <li><svg width="20" height="20"><use href="#i-check"/></svg>Sem cadastro</li>
+      <li><svg width="20" height="20"><use href="#i-check"/></svg>Sócios (QSA)</li>
+      <li><svg width="20" height="20"><use href="#i-check"/></svg>Simples e MEI</li>
+      <li><svg width="20" height="20"><use href="#i-check"/></svg>Funciona no celular</li>
+    </ul>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <div class="sample">
+      <div class="hd">Ficha cadastral <span>EXEMPLO</span></div>
+      <dl>
+        <dd class="nm">Livraria Exemplo do Centro Ltda</dd>
+        <div><dt>CNPJ</dt><dd>11.222.333/0001-81</dd></div><div><dt>Abertura</dt><dd>12/03/2015</dd></div>
+        <div class="rule"></div>
+        <div><dt>Atividade principal</dt><dd>4761-0/01 Livros</dd></div><div><dt>Porte</dt><dd>Microempresa</dd></div>
+        <div><dt>Simples Nacional</dt><dd>Optante</dd></div><div><dt>Cidade / UF</dt><dd>Curitiba / PR</dd></div>
+        <div class="rule"></div>
+        <div><dt>Sócio-administrador</dt><dd>Ana E. de Souza</dd></div><div><dt>Capital social</dt><dd>R$ 50.000,00</dd></div>
+      </dl>
+    </div>
+    <div class="stampbig">ATIVA<small>SITUAÇÃO CADASTRAL</small></div>
+    <div class="ticket"><b>Em segundos</b><span>resultado completo</span></div>
+  </div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="track">
+  <span>Situação cadastral</span><span>Razão social</span><span>Nome fantasia</span><span>CNAE</span><span>Quadro de sócios</span><span>Simples Nacional</span><span>MEI / SIMEI</span><span>Endereço e CEP</span><span>Capital social</span>
+  <span>Situação cadastral</span><span>Razão social</span><span>Nome fantasia</span><span>CNAE</span><span>Quadro de sócios</span><span>Simples Nacional</span><span>MEI / SIMEI</span><span>Endereço e CEP</span><span>Capital social</span>
+</div></div>
+
+<section id="resultado" hidden><div class="wrap"><article class="ficha" id="ficha" aria-live="polite"></article></div></section>
+
+<section class="pad dots" id="o-que-mostra"><div class="wrap center">
+  <p class="eyebrow">O que a consulta mostra</p>
+  <h2>Tudo sobre a empresa, <span class="hl">em uma ficha</span></h2>
+  <p class="lead">A mesma base pública da Receita Federal, organizada para você ler em segundos — no computador ou no celular.</p>
+  <div class="cards" style="text-align:left">
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-shield"/></svg></div><h3>Situação cadastral</h3><p>Ativa, suspensa, inapta, baixada ou nula — com a data e o motivo da situação.</p><a class="more" href="#situacao-cadastral">Entenda cada situação <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-users"/></svg></div><h3>Sócios e administradores</h3><p>Quadro societário (QSA) com qualificação, data de entrada e faixa etária de cada sócio.</p><a class="more" href="#campos">Ver os campos <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-brief"/></svg></div><h3>Atividades (CNAE)</h3><p>Atividade principal e todas as secundárias, com o código CNAE e a descrição oficial.</p><a class="more" href="#campos">O que é CNAE <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-pin"/></svg></div><h3>Endereço e contato</h3><p>Logradouro, bairro, cidade, UF, CEP, telefone e e-mail informados à Receita.</p><a class="more" href="#antes-de-negociar">Como conferir <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-receipt"/></svg></div><h3>Simples Nacional e MEI</h3><p>Se a empresa é optante pelo Simples ou pelo SIMEI, desde quando, e o regime declarado.</p><a class="more" href="#canais-oficiais">Confirmar no gov.br <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><div class="ic"><svg width="28" height="28"><use href="#i-coins"/></svg></div><h3>Porte e capital social</h3><p>Natureza jurídica, porte, capital social, matriz ou filial e data de abertura.</p><a class="more" href="#campos">Ver os campos <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</div></section>
+
+<div class="scal" style="background-color:var(--green)"></div>
+<section class="pad dark dots" id="como-consultar"><div class="wrap center">
+  <p class="eyebrow">Passo a passo</p>
+  <h2>Como fazer a consulta de CNPJ <span class="hl">grátis</span></h2>
+  <p class="lead">Não precisa de login, captcha nem aplicativo. São quatro passos simples.</p>
+  <div class="steps" style="text-align:left">
+    <div class="step"><span class="n">Passo 1</span><h3>Copie o CNPJ</h3><p>Pegue o número na nota fiscal, no contrato, no boleto ou no site da empresa.</p></div>
+    <div class="step"><span class="n">Passo 2</span><h3>Cole na busca</h3><p>A máscara é aplicada sozinha. Pontos, barra e traço são opcionais.</p></div>
+    <div class="step"><span class="n">Passo 3</span><h3>Validamos o número</h3><p>Os dígitos verificadores são conferidos antes da busca, então erros de digitação aparecem na hora.</p></div>
+    <div class="step"><span class="n">Passo 4</span><h3>Leia a ficha</h3><p>Copie o resumo, imprima ou salve em PDF, e compartilhe o link do resultado.</p></div>
+  </div>
+  <div class="cta-row"><a class="btn btn-gold" href="#consulta" data-focus>Fazer uma consulta</a></div>
+</div></section>
+<div class="scal" style="--from:var(--green);background-color:var(--cream)"></div>
+
+<section class="pad dots" id="situacao-cadastral"><div class="wrap">
+  <p class="eyebrow">Situação cadastral</p>
+  <h2>O que significa cada <span class="hl">situação do CNPJ</span></h2>
+  <p class="lead">É o primeiro campo a olhar. Só uma empresa com situação <b>Ativa</b> pode emitir nota fiscal e operar normalmente.</p>
+  <div class="tix">
+    <div class="tk"><span class="stamp st-ok">ATIVA</span><p>Empresa regular no cadastro e autorizada a funcionar. Ativa não quer dizer sem dívidas: confira certidões à parte.</p></div>
+    <div class="tk"><span class="stamp st-warn">SUSPENSA</span><p>Bloqueio temporário, em geral por inconsistência cadastral ou pedido de baixa em análise. Pode ser revertida.</p></div>
+    <div class="tk"><span class="stamp st-bad">INAPTA</span><p>Deixou de entregar declarações obrigatórias ou não foi localizada no endereço. Notas emitidas podem ser consideradas inidôneas.</p></div>
+    <div class="tk"><span class="stamp st-bad">BAIXADA</span><p>CNPJ encerrado, a pedido da empresa ou de ofício pela Receita. Não pode mais operar.</p></div>
+    <div class="tk"><span class="stamp st-bad">NULA</span><p>Inscrição anulada por irregularidade no próprio registro, como duplicidade ou fraude na abertura.</p></div>
+  </div>
+</div></section>
+
+<div class="scal" style="background-color:var(--green)"></div>
+<section class="pad dark dots" id="antes-de-negociar"><div class="wrap two">
+  <div>
+    <p class="eyebrow">Antes de fechar negócio</p>
+    <h2>Seis conferências que <span class="hl">evitam golpes</span></h2>
+    <p class="lead">Fornecedor novo, loja online desconhecida ou cliente que pede prazo? Use a ficha para conferir antes de pagar ou entregar.</p>
+    <ul class="chk">
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Situação Ativa.</b> Qualquer outra situação é motivo para parar e perguntar.</span></li>
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Idade da empresa.</b> CNPJ aberto há poucas semanas vendendo muito barato pede cautela.</span></li>
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Atividade compatível.</b> O CNAE deve combinar com o produto ou serviço oferecido.</span></li>
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Endereço real.</b> Procure o endereço em um mapa e desconfie de caixas postais.</span></li>
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Conta no nome da empresa.</b> O pagamento deve ir para a razão social, não para uma pessoa física.</span></li>
+      <li><svg width="22" height="22"><use href="#i-check"/></svg><span><b>Certidões.</b> Para valores altos, peça a certidão negativa de débitos federais e trabalhistas.</span></li>
+    </ul>
+  </div>
+  <div class="alert">
+    <h3>Sinais de alerta</h3>
+    <ul>
+      <li>Razão social diferente do nome que aparece no site ou na nota.</li>
+      <li>Capital social muito baixo para contratos de valor alto.</li>
+      <li>Sócios que entraram na empresa poucos dias antes da venda.</li>
+      <li>MEI vendendo acima do limite anual de faturamento do SIMEI.</li>
+      <li>Pressão para pagar por Pix a um CPF "para agilizar".</li>
+    </ul>
+    <p style="margin:16px 0 0;color:var(--mute);font-size:15px">Encontrou algo estranho? Não pague e confirme os dados direto nos <a href="#canais-oficiais">canais oficiais</a>.</p>
+  </div>
+</div></section>
+<div class="scal" style="--from:var(--green);background-color:var(--cream)"></div>
+
+<section class="pad dots" id="campos"><div class="wrap">
+  <p class="eyebrow">Guia rápido</p>
+  <h2>Os campos da ficha, <span class="hl">explicados</span></h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Campo</th><th>O que é</th><th>Por que importa</th></tr></thead>
+    <tbody>
+      <tr><td>Razão social</td><td>Nome jurídico registrado da empresa.</td><td>É o nome que deve constar em contratos e notas fiscais.</td></tr>
+      <tr><td>Nome fantasia</td><td>Nome comercial usado com o público.</td><td>Liga a marca que você conhece à empresa por trás dela.</td></tr>
+      <tr><td>Matriz / filial</td><td>Os 4 caracteres após a barra; 0001 é a matriz.</td><td>Filiais têm CNPJ próprio, mas pertencem à mesma empresa.</td></tr>
+      <tr><td>Natureza jurídica</td><td>Tipo da empresa: LTDA, S.A., EI, associação etc.</td><td>Define a responsabilidade dos sócios pelas dívidas.</td></tr>
+      <tr><td>CNAE</td><td>Código de 7 dígitos da atividade econômica.</td><td>A atividade deve combinar com o que a empresa vende.</td></tr>
+      <tr><td>Porte</td><td>ME, EPP ou demais, conforme o faturamento declarado.</td><td>Indica o tamanho e influencia o regime tributário.</td></tr>
+      <tr><td>Capital social</td><td>Valor que os sócios declararam investir.</td><td>Capital muito baixo para contratos grandes é sinal de atenção.</td></tr>
+      <tr><td>QSA</td><td>Quadro de sócios e administradores.</td><td>Mostra quem responde pela empresa; o CPF vem mascarado (LGPD).</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="pad" id="canais-oficiais" style="background:var(--cream2)"><div class="wrap">
+  <p class="eyebrow">Canais oficiais</p>
+  <h2>Precisa de um documento <span class="hl">oficial?</span></h2>
+  <p class="lead">O Ficha CNPJ resume dados públicos. Para comprovantes e certidões com validade legal, use os serviços do governo:</p>
+  <div class="links">
+    <a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" rel="noopener" target="_blank"><b>Comprovante de Inscrição</b><span>O cartão CNPJ oficial da Receita Federal, em PDF.</span></a>
+    <a href="https://consopt.www8.receita.fazenda.gov.br/consultaoptantes" rel="noopener" target="_blank"><b>Consulta Optantes</b><span>Confirma Simples Nacional e SIMEI.</span></a>
+    <a href="https://solucoes.receita.fazenda.gov.br/Servicos/certidaointernet/PJ/Emitir" rel="noopener" target="_blank"><b>Certidão de Débitos Federais</b><span>Situação fiscal da empresa perante a União.</span></a>
+    <a href="https://www.gov.br/empresas-e-negocios/pt-br/redesim" rel="noopener" target="_blank"><b>REDESIM</b><span>Abertura, alteração e baixa de empresas.</span></a>
+  </div>
+</div></section>
+
+<section class="pad dots" id="perguntas"><div class="wrap center">
+  <p class="eyebrow">Perguntas frequentes</p>
+  <h2>Dúvidas sobre a <span class="hl">consulta CNPJ</span></h2>
+  <div class="faq" style="text-align:left">
+    <details><summary>A consulta CNPJ é gratuita?</summary><p>Sim. Os dados cadastrais de CNPJ são públicos e a consulta no Ficha CNPJ é grátis, ilimitada e não exige cadastro.</p></details>
+    <details><summary>De onde vêm os dados da consulta?</summary><p>Da base de dados abertos do CNPJ publicada pela Receita Federal, servida pela BrasilAPI e pela CNPJá. A base oficial é atualizada periodicamente, então alterações muito recentes podem levar alguns dias para aparecer.</p></details>
+    <details><summary>Este site é da Receita Federal?</summary><p>Não. O Ficha CNPJ é um serviço independente. Para o Comprovante de Inscrição oficial, use o site da Receita Federal.</p></details>
+    <details><summary>Como saber se um CNPJ está ativo?</summary><p>Digite o número na consulta e veja o selo de situação cadastral. Só a situação Ativa indica que a empresa está regular no cadastro e pode operar normalmente.</p></details>
+    <details><summary>O que é o CNPJ alfanumérico?</summary><p>Desde julho de 2026 a Receita Federal emite CNPJs com letras nas 12 primeiras posições. Os dois dígitos verificadores continuam numéricos e os CNPJs antigos não mudam.</p></details>
+    <details><summary>Por que o CPF dos sócios aparece com asteriscos?</summary><p>A Receita Federal publica o CPF dos sócios mascarado para proteger dados pessoais, conforme a LGPD.</p></details>
+    <details><summary>Posso consultar CNPJ de MEI?</summary><p>Sim. Todo MEI tem CNPJ, e a ficha mostra se a empresa é optante pelo SIMEI e desde quando.</p></details>
+  </div>
+</div></section>
+
+<section class="pad final"><div class="wrap">
+  <h2>Pronto para consultar um CNPJ?</h2>
+  <p class="lead" style="margin-inline:auto">Grátis, sem cadastro e com resultado em segundos.</p>
+  <div class="cta-row" style="margin-top:26px"><a class="btn btn-gold" href="#consulta" data-focus><svg width="20" height="20"><use href="#i-search"/></svg>Consultar CNPJ grátis</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h3>Ficha CNPJ</h3><p>Consulta CNPJ grátis com dados públicos de empresas brasileiras. Serviço independente, sem vínculo com a Receita Federal ou qualquer órgão público.</p></div>
+    <div><h3>Navegar</h3><a href="#consulta">Consultar CNPJ</a><a href="#o-que-mostra">O que a consulta mostra</a><a href="#situacao-cadastral">Situação cadastral</a><a href="#antes-de-negociar">Antes de negociar</a><a href="#perguntas">Perguntas frequentes</a></div>
+    <div><h3>Fontes de dados</h3><a href="https://brasilapi.com.br" rel="noopener" target="_blank">BrasilAPI</a><a href="https://cnpja.com" rel="noopener" target="_blank">CNPJá</a><a href="https://dados.gov.br" rel="noopener" target="_blank">Dados abertos (gov.br)</a></div>
+  </div>
+  <p class="legal">As informações exibidas são públicas e podem estar defasadas em relação ao cadastro oficial. Não substituem o Comprovante de Inscrição emitido pela Receita Federal.</p>
+</div></footer>
+
+<div class="mbar"><a href="#consulta" data-focus><svg width="18" height="18"><use href="#i-search"/></svg>Consultar CNPJ</a><a href="#perguntas">Dúvidas</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=v=>String(v).toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,14);
+const fmt=c=>{c=clean(c);return [c.slice(0,2),c.slice(2,5),c.slice(5,8)].filter(Boolean).join('.')+(c.length>8?'/'+c.slice(8,12):'')+(c.length>12?'-'+c.slice(12):'')};
+const dv=b=>{const w=b.length==12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];const s=[...b].reduce((a,ch,i)=>a+(ch.charCodeAt(0)-48)*w[i],0)%11;return s<2?0:11-s};
+const valid=c=>{if(!/^[0-9A-Z]{12}\d{2}$/.test(c)||/^(\d)\1{13}$/.test(c))return false;const d1=dv(c.slice(0,12));return d1==c[12]&&dv(c.slice(0,13))==c[13]};
+const date=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d?`${d}/${m}/${y}`:s};
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const cnae=n=>{const s=String(n).padStart(7,'0');return `${s.slice(0,4)}-${s[4]}/${s.slice(5)}`};
+const phone=s=>{s=(s||'').replace(/\D/g,'');if(s.length<10)return '';return `(${s.slice(0,2)}) ${s.slice(2,-4)}-${s.slice(-4)}`};
+const age=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);const t=new Date();let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1==m&&t.getDate()<d))a--;return a<1?'menos de 1 ano':a==1?'1 ano':a+' anos'};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const store={get(){try{return JSON.parse(localStorage.getItem('fichacnpj.recent')||'[]')}catch{return[]}},set(v){try{localStorage.setItem('fichacnpj.recent',JSON.stringify(v))}catch{}}};
+const input=$('#cnpj'),hint=$('#hint'),box=$('#ficha'),sec=$('#resultado');
+const baseTitle=document.title;let current=null;
+const setHint=(m,cls)=>{hint.textContent=m;hint.className='hint'+(cls?' '+cls:'')};
+
+function renderRecent(){const r=store.get();$('#recent').innerHTML=r.length?'<span>Recentes:</span>'+r.map(x=>`<button class="chip" type="button" data-c="${esc(x.c)}" title="${esc(x.n)}">${esc(fmt(x.c))}</button>`).join(''):''}
+function remember(c,n){const r=store.get().filter(x=>x.c!==c);r.unshift({c,n});store.set(r.slice(0,5));renderRecent()}
+
+/* map CNPJá open API to the BrasilAPI shape */
+function fromCnpja(o){const a=o.address||{},c=o.company||{};return{cnpj:o.taxId,razao_social:c.name,nome_fantasia:o.alias||'',descricao_situacao_cadastral:(o.status?.text||'').toUpperCase(),data_situacao_cadastral:o.statusDate,descricao_motivo_situacao_cadastral:o.reason?.text||'',data_inicio_atividade:o.founded,descricao_identificador_matriz_filial:o.head?'MATRIZ':'FILIAL',natureza_juridica:c.nature?.text,porte:c.size?.text,capital_social:c.equity,cnae_fiscal:o.mainActivity?.id,cnae_fiscal_descricao:o.mainActivity?.text,cnaes_secundarios:(o.sideActivities||[]).map(x=>({codigo:x.id,descricao:x.text})),descricao_tipo_de_logradouro:'',logradouro:a.street,numero:a.number,complemento:a.details,bairro:a.district,municipio:a.city,uf:a.state,cep:a.zip,ddd_telefone_1:(o.phones||[])[0]?(o.phones[0].area+o.phones[0].number):'',ddd_telefone_2:(o.phones||[])[1]?(o.phones[1].area+o.phones[1].number):'',email:(o.emails||[])[0]?.address||'',qsa:(c.members||[]).map(m=>({nome_socio:m.person?.name,qualificacao_socio:m.role?.text,data_entrada_sociedade:m.since,cnpj_cpf_do_socio:m.person?.taxId,faixa_etaria:m.person?.age?m.person.age.replace('-',' a ')+' anos':''})),_updated:o.updated,_src:'CNPJá'}}
+
+const field=(l,v)=>v?`<div class="f"><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`:'';
+const stClass=s=>{s=(s||'').toUpperCase();return s=='ATIVA'?'st-ok':s=='SUSPENSA'?'st-warn':'st-bad'};
+
+function render(d){
+  current=d;sec.hidden=false;
+  const end=[[d.descricao_tipo_de_logradouro,d.logradouro].filter(Boolean).join(' '),d.numero,d.complemento].filter(Boolean).join(', ');
+  const cep=d.cep?String(d.cep).replace(/^(\d{5})(\d{3})$/,'$1-$2'):'';
+  const fones=[phone(d.ddd_telefone_1),phone(d.ddd_telefone_2)].filter(Boolean).join(' · ');
+  const simples=d.opcao_pelo_simples?`Optante desde ${date(d.data_opcao_pelo_simples)}`:d.data_exclusao_do_simples?`Excluída em ${date(d.data_exclusao_do_simples)}`:d.opcao_pelo_simples===false||d.opcao_pelo_simples===null?'Não optante':'';
+  const mei=d.opcao_pelo_mei?`Optante desde ${date(d.data_opcao_pelo_mei)}`:d.data_exclusao_do_mei?`Excluída em ${date(d.data_exclusao_do_mei)}`:d.opcao_pelo_mei===false||d.opcao_pelo_mei===null?'Não é MEI':'';
+  const secs=(d.cnaes_secundarios||[]).filter(x=>x.codigo);const qsa=d.qsa||[];
+  const reg=(d.regime_tributario||[]).slice().sort((a,b)=>b.ano-a.ano);
+  const noCnae=String(d.cnae_fiscal)=='8888888'||!d.cnae_fiscal;
+  box.innerHTML=`
+  <div class="fhead"><div>
+    <div class="cn">CNPJ ${esc(fmt(d.cnpj))} · ${esc(d.descricao_identificador_matriz_filial||'')}${d._sample?' · <b style="color:var(--gold)">exemplo fictício</b>':''}</div>
+    <h2>${esc(d.razao_social)}</h2>${d.nome_fantasia?`<p class="fant">${esc(d.nome_fantasia)}</p>`:''}
+  </div><div class="stamp ${stClass(d.descricao_situacao_cadastral)}">${esc(d.descricao_situacao_cadastral||'—')}${d.data_situacao_cadastral?`<small>desde ${esc(date(d.data_situacao_cadastral))}</small>`:''}</div></div>
+  <dl class="fgrid" style="margin:0">
+    ${field('Data de abertura',d.data_inicio_atividade?`${date(d.data_inicio_atividade)} (${age(d.data_inicio_atividade)})`:'')}
+    ${field('Natureza jurídica',d.natureza_juridica)}${field('Porte',d.porte)}
+    ${field('Capital social',d.capital_social!=null?money(d.capital_social):'')}
+    ${field('Motivo da situação',d.descricao_motivo_situacao_cadastral)}
+    ${field('Situação especial',d.situacao_especial?`${d.situacao_especial} (${date(d.data_situacao_especial)})`:'')}
+    ${field('Simples Nacional',simples)}${field('MEI / SIMEI',mei)}
+    ${field('Última atualização da base',d._updated?date(d._updated):'')}
+  </dl>
+  <div class="fsec"><h3>Atividade principal</h3><p style="margin:0">${noCnae?'':`<span class="code">${esc(cnae(d.cnae_fiscal))}</span> `}${esc(d.cnae_fiscal_descricao||'Não informada')}</p>
+  ${secs.length?`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;min-height:44px;padding-top:10px">${secs.length} atividade${secs.length>1?'s':''} secundária${secs.length>1?'s':''}</summary><ul>${secs.map(x=>`<li><span class="code">${esc(cnae(x.codigo))}</span> ${esc(x.descricao)}</li>`).join('')}</ul></details>`:''}</div>
+  <dl class="fgrid" style="margin:0">
+    ${field('Endereço',[end,d.bairro].filter(Boolean).join(' — '))}
+    ${field('Cidade / UF',[d.municipio,d.uf].filter(Boolean).join(' / '))}
+    ${field('CEP',cep)}${field('Telefone',fones)}${field('E-mail',(d.email||'').toLowerCase())}
+  </dl>
+  <div class="fsec"><h3>Sócios e administradores (QSA)</h3>${qsa.length?`<div style="overflow-x:auto"><table class="stack"><thead><tr><th>Nome</th><th>Qualificação</th><th>Entrada</th><th>CPF/CNPJ</th><th>Faixa etária</th></tr></thead><tbody>${qsa.map(s=>`<tr><td><b>${esc(s.nome_socio)}</b></td><td>${esc(s.qualificacao_socio)}</td><td>${esc(date(s.data_entrada_sociedade))}</td><td>${esc(s.cnpj_cpf_do_socio)}</td><td>${esc(s.faixa_etaria)}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0;color:var(--mute)">Nenhum sócio informado (comum em empresário individual e MEI).</p>'}</div>
+  ${reg.length?`<div class="fsec"><h3>Regime tributário declarado</h3><ul>${reg.map(r=>`<li><b>${esc(r.ano)}</b>: ${esc(r.forma_de_tributacao)}</li>`).join('')}</ul></div>`:''}
+  <div class="factions"><button class="btn btn-ghost" type="button" id="copy">Copiar resumo</button><button class="btn btn-ghost" type="button" id="share">Copiar link</button><button class="btn btn-ghost" type="button" id="print">Imprimir / PDF</button><a class="btn btn-red" href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" rel="noopener" target="_blank">Comprovante oficial</a></div>
+  <p class="fnote">Fonte: ${esc(d._src||'BrasilAPI')} (dados abertos da Receita Federal). Resumo de dados públicos; não substitui o Comprovante de Inscrição oficial. Consultado em ${new Date().toLocaleString('pt-BR')}.</p>`;
+}
+function summary(d){const L=[`CNPJ: ${fmt(d.cnpj)}`,`Razão social: ${d.razao_social}`];if(d.nome_fantasia)L.push(`Nome fantasia: ${d.nome_fantasia}`);
+  L.push(`Situação: ${d.descricao_situacao_cadastral} desde ${date(d.data_situacao_cadastral)}`,`Abertura: ${date(d.data_inicio_atividade)}`,`Natureza jurídica: ${d.natureza_juridica}`,`Atividade principal: ${d.cnae_fiscal_descricao}`,`Endereço: ${[d.descricao_tipo_de_logradouro,d.logradouro,d.numero,d.complemento,d.bairro,(d.municipio||'')+'/'+(d.uf||''),d.cep].filter(Boolean).join(', ')}`);
+  (d.qsa||[]).forEach(s=>L.push(`Sócio: ${s.nome_socio} (${s.qualificacao_socio})`));return L.join('\n')}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado!')}catch{toast('Não foi possível copiar')}}
+function state(title,msg){current=null;sec.hidden=false;box.innerHTML=`<div class="state"><h3>${esc(title)}</h3><p style="color:var(--mute);max-width:60ch;margin:0 auto">${esc(msg)}</p></div>`}
+
+async function getJSON(url){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{signal:ctl.signal});if(r.status==404)return{nf:true};if(!r.ok)throw new Error(r.status);return{d:await r.json()}}finally{clearTimeout(t)}}
+
+async function lookup(c,push=true){
+  input.value=fmt(c);
+  if(!valid(c)){setHint(c.length<14?`Faltam ${14-c.length} caracteres.`:'CNPJ inválido: os dígitos verificadores não conferem.','bad');return}
+  setHint('CNPJ válido. Consultando…','ok');
+  sec.hidden=false;box.innerHTML='<div class="state" style="color:var(--mute)">Buscando os dados de <b>'+esc(fmt(c))+'</b>…<div class="bar"><i></i></div></div>';
+  sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  const [a,b]=await Promise.allSettled([getJSON('https://brasilapi.com.br/api/cnpj/v1/'+c),getJSON('https://open.cnpja.com/office/'+c)]);
+  const A=a.status=='fulfilled'?a.value:null,B=b.status=='fulfilled'?b.value:null;
+  let d=null;
+  if(A?.d){d=A.d;d._src='BrasilAPI';const x=B?.d?fromCnpja(B.d):null;if(x){d._updated=x._updated;if(!d.logradouro&&x.logradouro){d.descricao_tipo_de_logradouro='';d.logradouro=x.logradouro;d.numero=x.numero;d.complemento=x.complemento;if(x.bairro)d.bairro=x.bairro}if(!d.email&&x.email)d.email=x.email;if(!d.ddd_telefone_1&&x.ddd_telefone_1)d.ddd_telefone_1=x.ddd_telefone_1;d._src='BrasilAPI + CNPJá'}}
+  else if(B?.d)d=fromCnpja(B.d);
+  if(d){render(d);remember(c,d.razao_social||'');setHint('Consulta concluída.','ok');document.title=`${d.razao_social} — CNPJ ${fmt(c)} | Ficha CNPJ`;
+    if(push)try{history.replaceState(null,'','?cnpj='+c+'#resultado')}catch{};return}
+  if((A?.nf)&&(!B||B.nf||!B.d)){setHint('CNPJ válido, mas não encontrado.','bad');state('CNPJ não encontrado','O número é válido, mas não consta na base pública. CNPJs abertos nos últimos dias podem ainda não ter sido publicados.');return}
+  setHint('Não foi possível consultar agora.','bad');state('As fontes de dados não responderam','Verifique sua conexão e tente de novo em alguns instantes. Se fez muitas consultas seguidas, aguarde um minuto.');
+}
+
+input.addEventListener('input',()=>{input.value=fmt(input.value);const c=clean(input.value);
+  if(c.length==14)valid(c)?setHint('CNPJ válido. Toque em Consultar.','ok'):setHint('CNPJ inválido: os dígitos verificadores não conferem.','bad');else setHint('Aceita CNPJ numérico e o novo CNPJ alfanumérico.')});
+input.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();input.value=fmt(t);input.dispatchEvent(new Event('input'))}});
+$('#q').addEventListener('submit',e=>{e.preventDefault();input.blur();lookup(clean(input.value))});
+const menu=$('#menu'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-focus]');if(f){setTimeout(()=>input.focus({preventScroll:true}),450)}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c)lookup(t.dataset.c);
+  else if(t.id=='copy'&&current)copy(summary(current));
+  else if(t.id=='share'&&current)copy(location.origin+location.pathname+'?cnpj='+clean(current.cnpj));
+  else if(t.id=='print')window.print();
+});
+renderRecent();
+const m=new URLSearchParams(location.search).get('cnpj');if(m)lookup(clean(m),false);
+}
+</script>
+</body>
+</html>

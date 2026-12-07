@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ficha-cnpj/staging/
+
+Sitemap: https://hussain9797.github.io/ficha-cnpj/sitemap.xml
